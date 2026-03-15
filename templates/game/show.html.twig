@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ludothèque{% endblock %}
+
+{% block body %}
+    <h1>Ludothèque</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ game.id }}</td>
+            </tr>
+            <tr>
+                <th>Titre</th>
+                <td>{{ game.title }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>{{ game.description }}</td>
+            </tr>
+            <tr>
+                <th>Nombre de joueurs min</th>
+                <td>{{ game.nbPlayersMin }}</td>
+            </tr>
+            <tr>
+                <th>Nombre de joueurs max</th>
+                <td>{{ game.nbPlayersMax }}</td>
+            </tr>
+            <tr>
+                <th>Durée</th>
+                <td>{{ game.duration }}</td>
+            </tr>
+            <tr>
+                <th>Âge minimum</th>
+                <td>{{ game.ageMin }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_game_index') }}">Retour à la liste de Jeux</a>
+
+    <a href="{{ path('app_game_edit', {'id': game.id}) }}">Éditer</a>
+
+    {{ include('game/_delete_form.html.twig') }}
+{% endblock %}

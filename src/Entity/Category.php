@@ -34,12 +34,12 @@ class Category
         return $this->id;
     }
 
-    public function getNom(): ?string
+    public function getName(): ?string
     {
         return $this->name;
     }
 
-    public function setNom(string $name): static
+    public function setName(string $name): static
     {
         $this->name = $name;
 
@@ -67,12 +67,15 @@ class Category
     public function removeGame(Game $game): static
     {
         if ($this->games->removeElement($game)) {
-            // set the owning side to null (unless already changed)
             if ($game->getCategory() === $this) {
                 $game->setCategory(null);
             }
         }
 
         return $this;
+    }
+    public function __toString(): string
+    {
+        return $this->name; 
     }
 }
