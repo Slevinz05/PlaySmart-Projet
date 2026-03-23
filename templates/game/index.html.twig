@@ -1,45 +1,49 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Ludothèque{% endblock %}
+{% block title %}Ludothèque
+{% endblock %}
 
 {% block body %}
-    <h1>Ludothèque</h1>
+	<h1>Ludothèque</h1>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Titre</th>
-                <th>Description</th>
-                <th>Nombre de joueurs min</th>
-                <th>Nombre de joueurs max</th>
-                <th>Durée</th>
-                <th>Âge minimum</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for game in games %}
-            <tr>
-                <td>{{ game.id }}</td>
-                <td>{{ game.title }}</td>
-                <td>{{ game.description }}</td>
-                <td>{{ game.nbPlayersMin }}</td>
-                <td>{{ game.nbPlayersMax }}</td>
-                <td>{{ game.duration }}</td>
-                <td>{{ game.ageMin }}</td>
-                <td>
-                    <a href="{{ path('app_game_show', {'id': game.id}) }}">Voir</a>
-                    <a href="{{ path('app_game_edit', {'id': game.id}) }}">Éditer</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="8">Pas de correspondance</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_game_new') }}">Ajouter un jeu à la ludothèque</a>
+	<table class="table">
+		<thead>
+			<tr>
+				<th>Id</th>
+				<th>Titre</th>
+				<th>Description</th>
+				<th>Nombre de joueurs min</th>
+				<th>Nombre de joueurs max</th>
+				<th>Durée</th>
+				<th>Âge minimum</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for game in games %}
+				<tr>
+					<td>{{ game.id }}</td>
+					<td>{{ game.title }}</td>
+					<td>{{ game.description }}</td>
+					<td>{{ game.nbPlayersMin }}</td>
+					<td>{{ game.nbPlayersMax }}</td>
+					<td>{{ game.duration }}</td>
+					<td>{{ game.ageMin }}</td>
+					<td>
+						<a href="{{ path('app_game_show', {'id': game.id}) }}">Voir</a>
+						{% if is_granted('ROLE_ADMIN') %}
+							<a href="{{ path('app_game_edit', {'id': game.id}) }}">Éditer</a>
+						{% endif %}
+					</td>
+				</tr>
+			{% else %}
+				<tr>
+					<td colspan="8">Pas de correspondance</td>
+				</tr>
+			{% endfor %}
+		</tbody>
+	</table>
+	{% if is_granted('ROLE_ADMIN') %}
+		<a href="{{ path('app_game_new') }}">Ajouter un jeu à la ludothèque</a>
+	{% endif %}
 {% endblock %}

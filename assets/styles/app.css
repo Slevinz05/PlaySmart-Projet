@@ -1,3 +1,32 @@
-body {
-    background-color: skyblue;
+:root {
+    --ps-orange-dark: #FF7200;
+    --ps-orange-light: #FF8800;
+    --ps-cream: #FFFBE7;
+    --ps-dark: #212A37;
 }
+
+body {
+    background-color: var(--ps-cream);
+    color: var(--ps-dark);
+}
+
+.navbar {
+    background-color: var(--ps-dark) !important;
+}
+
+.btn-warning {
+    background-color: var(--ps-orange-dark) !important;
+    border-color: var(--ps-orange-dark) !important;
+    color: white !important;
+}
+
+.text-warning {
+    color: var(--ps-orange-light) !important;
+}
+.bg-ps-dark {
+    background-color: var(--ps-dark) !important;
+}
+
+
+
+

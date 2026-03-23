@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+    {# Section Hero #}
+    <section class="py-5" style="bg-ps-cream;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold text-warning">Votre ludothèque PlaySmart</h1>
+                    <p class="lead my-4">Découvrez une sélection unique de jeux de société pour tous les âges.</p>
+                    <a href="{{ path('app_game_index') }}" class="btn btn-warning btn-lg px-4">Voir la ludothèque</a>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="bg-white border rounded shadow-sm mx-auto" style="height: 300px; width: 80%;">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# Section Grise (Box Jeux) #}
+    <section class="py-5 text-white text-center bg-ps-dark">
+        <div class="container">
+            <h2 class="text-warning mb-4">BOX JEUX DE SOCIÉTÉ</h2>
+            <div class="row g-4 mt-2">
+                {% for i in 1..3 %}
+                <div class="col-md-4">
+                    <div class="bg-warning rounded mb-3 mx-auto" style="height: 250px; width: 90%;"></div>
+                    <h5>Titre de la Box {{ i }}</h5>
+                    <p class="small text-secondary">Une sélection thématique pour vos soirées.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    {# Section Nouveautés #}
+    <section class="py-5 text-center">
+        <div class="container">
+            <h2 class="text-warning">NOUVAUTÉS</h2>
+            <div class="row g-4 mt-4">
+                {% for i in 1..4 %}
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="bg-warning card-img-top" style="height: 150px;"></div>
+                        <div class="card-body">
+                            <h6 class="card-title">Nouveau Jeu {{ i }}</h6>
+                            <a href="{{ path('app_game_index') }}" class="text-warning small text-decoration-none">Détails ></a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}
+

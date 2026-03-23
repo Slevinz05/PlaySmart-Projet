@@ -1,0 +1,29 @@
+<header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-ps-dark px-4">
+        <a class="navbar-brand text-warning fw-bold" href="{{ path('app_home') }}">PLAYSMART</a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="#">Ludothèque</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">À propos</a></li>
+            </ul>
+            
+            <div class="d-flex align-items-center">
+                {% if app.user %}
+                    <span class="text-light me-3 small">Admin: {{ app.user.userIdentifier }}</span>
+                    <a href="{{ path('app_logout') }}" class="btn btn-outline-danger btn-sm">Déconnexion</a>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="btn btn-outline-light btn-sm me-2">Connexion</a>
+                    <a href="{{ path('app_register') }}" class="btn btn-warning btn-sm">S'inscrire</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+
